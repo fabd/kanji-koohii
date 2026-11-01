@@ -11,27 +11,18 @@
 
 :root {
   /* custom properties named after those from Bootstrap 5 */
-  --bs-body-color: #202020;
-  --bs-body-bg: #fff;
   --bs-border-width: 1px;
   --bs-border-radius: 0.375rem;
-  --bs-danger: #d9534f;
-  --bs-danger-rgb: 217, 83, 79;
   --form-label-font-size: 14px;
   --form-label-font-weight: bold;
-  --form-text-color: #7f7d75;
   --form-text-font-size: 14px;
-  --input-border-color: #d4cdba; /* tailwind "bg-[#d4cdba]" */
-  --input-disabled-bg: transparent;
-  --input-disabled-border-color: #d4cdba; /* tailwind "bg-[#d4cdba]" */
   --input-font-size: 15px;
-  --input-placeholder-color: #9b9b9b;
-  --form-feedback-invalid-color: #a94442;
-  --bs-form-invalid-color: #a94442;
-  --bs-form-invalid-border-color: #a94442;
 
-  /* generated with icones.js <3 */
-  --form-feedback-icon-invalid: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--mdi" width="32" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path fill="#e68683" d="M10 3h4v11h-4V3m0 18v-4h4v4h-4Z"></path></svg>');
+  /* generated with icones.js <3
+     NOTE: the icon color #e68683 is hardcoded in the SVG ("%23e68683"),
+     CSS variables can not be used inside url(). A theme can override
+     this variable with its own icon. */
+  --form-feedback-icon-invalid: url('data:image/svg+xml,%3csvg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--mdi" width="32" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"%3e%3cpath fill="%23e68683" d="M10 3h4v11h-4V3m0 18v-4h4v4h-4Z"%3e%3c/path%3e%3c/svg%3e');
 }
 
 /* --------------------------------------------------------------------
@@ -55,7 +46,7 @@
   margin-top: 5px;
   margin-bottom: 10px;
   font-size: 0.875rem;
-  color: #7f7d75;
+  color: var(--color-text-muted);
 }
 
 .form-control {
@@ -65,57 +56,131 @@
   font-size: 0.9375rem;
   font-weight: 400;
   line-height: 1.5;
-  color: var(--bs-body-color);
+  color: var(--color-input-fg);
   appearance: none;
-  background-color: var(--bs-body-bg);
+  background-color: var(--color-input-bg);
   background-clip: padding-box;
-  border: var(--bs-border-width) solid #d4cdba;
+  border: var(--bs-border-width) solid var(--color-input-border);
   border-radius: var(--bs-border-radius);
   transition:
     border-color 0.15s ease-in-out,
     box-shadow 0.15s ease-in-out;
 
   &:focus {
-    color: var(--bs-body-color);
-    background-color: var(--bs-body-bg);
-    border-color: #99bddb;
+    color: var(--color-input-fg);
+    background-color: var(--color-input-bg);
+    border-color: var(--color-input-focus-border);
     outline: 0;
-    box-shadow: 0 0 0 0.25rem #337ab740;
+    box-shadow: var(--color-input-focus-glow);
   }
 
   &:disabled {
+    cursor: not-allowed;
     background-color: transparent;
-    border-color: var(--input-border-color);
+    border-color: var(--color-input-border);
     opacity: 0.8;
   }
 }
 
 .form-select {
-  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23807C78' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
   display: block;
   width: 100%;
   padding: 0.375rem 2.25rem 0.375rem 0.75rem;
   font-size: 0.9375rem;
   font-weight: 400;
   line-height: 1.5;
-  color: var(--bs-body-color);
+  color: var(--color-input-fg);
   appearance: none;
-  background-color: var(--bs-body-bg);
+  background-color: var(--color-input-bg);
   background-image:
     var(--bs-form-select-bg-img), var(--bs-form-select-bg-icon, none);
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 16px 12px;
-  border: var(--bs-border-width) solid #d4cdba;
+  border: var(--bs-border-width) solid var(--color-input-border);
   border-radius: var(--bs-border-radius);
   transition:
     border-color 0.15s ease-in-out,
     box-shadow 0.15s ease-in-out;
 
   &:focus {
-    border-color: #99bddb;
+    border-color: var(--color-input-focus-border);
     outline: 0;
-    box-shadow: 0 0 0 0.25rem #337ab740;
+    box-shadow: var(--color-input-focus-glow);
+  }
+}
+
+input[type="radio"] {
+  accent-color: var(--color-input-accent);
+}
+
+input[type="radio"] {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--color-input-border);
+  border-radius: 50%;
+  background-color: var(--color-input-bg);
+  cursor: pointer;
+}
+
+input[type="radio"]:checked {
+  background-color: var(--color-input-accent);
+  border-color: var(--color-input-accent);
+  box-shadow: inset 0 0 0 4px var(--color-input-bg);
+}
+
+/* flat checkbox: the tick is a masked pseudo-element, so its color is a plain var */
+input[type="checkbox"] {
+  --ko-checkbox-bg: #337ab7;
+  --ko-checkbox-tick: #ffffff;
+
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+  background-color: var(--color-input-bg);
+  border: 2px solid var(--color-input-border);
+  border-radius: 4px;
+  cursor: pointer;
+
+  /* checkbox placed inside a label */
+  label & {
+    margin-right: 0.3em;
+    vertical-align: text-bottom;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--ko-checkbox-tick);
+    mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m5 10 3.5 3.5L15 7'/%3e%3c/svg%3e")
+      center / 100% no-repeat;
+    transform: scale(0);
+  }
+
+  &:checked {
+    background-color: var(--color-input-accent);
+    border-color: var(--color-input-accent);
+
+    &::before {
+      transform: scale(1);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-input-accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
   }
 }
 
@@ -139,7 +204,7 @@
 /* next to label of optional inputs:
    <label for=...>Location</label><span class="form-optional">(optional)</span> */
 .form-optional {
-  @apply text-[#7f7d75] ml-4;
+  @apply text-text-muted ml-4;
   font-size: var(--form-label-font-size);
 }
 
@@ -160,21 +225,21 @@
   width: 100%;
   margin-top: 0.25rem;
   font-size: 0.875rem;
-  color: var(--bs-form-invalid-color);
+  color: var(--color-invalid-fg);
 }
 
 /* backend adds `.is-invalid` to invalid fields after a form is submitted */
 .form-control.is-invalid {
-  border-color: var(--bs-form-invalid-border-color);
+  border-color: var(--color-invalid-border);
   padding-right: calc(1.5em + 0.75rem);
-  background-image: url('data:image/svg+xml,%3csvg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--mdi" width="32" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"%3e%3cpath fill="%23e68683" d="M10 3h4v11h-4V3m0 18v-4h4v4h-4Z"%3e%3c/path%3e%3c/svg%3e');
+  background-image: var(--form-feedback-icon-invalid);
   background-repeat: no-repeat;
   background-position: right calc(0.375em + 0.1875rem) center;
   background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
 
   &:focus {
-    border-color: var(--bs-form-invalid-border-color);
-    box-shadow: 0 0 0 .25rem rgba(var(--bs-danger-rgb),.25);
+    border-color: var(--color-invalid-border);
+    box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-invalid-border) 25%, transparent);
   }
 }
 

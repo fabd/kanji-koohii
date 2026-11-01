@@ -1,8 +1,15 @@
 .ko-StudySearchDD {
-  --color-highlight: #1d4ed8;
+  --color-border-out: color-mix(in srgb, var(--color-study-search-bg), #000 10%);
 
-  @apply mt-1 bg-white border border-gray-200 rounded-lg shadow-xl;
+  --color-highlight: var(--color-study-search-accent);
+
+  --color-border-row: color-mix(in srgb, var(--color-study-search-bg), #000 5%);
+
+  @apply mt-1 rounded-lg shadow-xl;
   z-index: var(--z-overlay);
+
+  background-color: var(--color-study-search-bg);
+  border: 1px solid var(--color-border-out);
 
   /* slightly wider, and larger font size on smartphone */
   @apply w-[250px] max-sm:w-[300px];
@@ -13,26 +20,23 @@
   em {
     font-style: normal;
     font-weight: 800;
-    color: var(--color-highlight); /*#1d4ed8;*/
+    color: var(--color-highlight);
   }
 }
 
 .ko-StudySearchDD-item {
-  @apply px-4 py-2 border-b last:border-b-0 border-gray-100 transition-colors;
+  border-bottom: 1px solid var(--color-border-row);
+  @apply px-4 py-2 last:border-b-0;
 
   display: flex;
   align-items: center;
 
   &.is-active {
-    background-color: #dbeafe;
-    border-left: 4px solid #3b82f6;
-
-    .ko-StudySearchDD-index {
-      color: var(--color-highlight);
-    }
+    background-color: var(--color-study-search-active);
+    border-left: 4px solid var(--color-study-search-accent);
   }
   &:hover {
-    background-color: #f3f4f6;
+    background-color: var(--color-border-row);
     cursor: pointer;
   }
 }
@@ -47,11 +51,11 @@
 .ko-StudySearchDD-kanji {
   font-size: calc(24 / 16 * 1em);
   line-height: 1;
-  color: #222;
+  color: var(--color-text-dark);
 }
 
 .ko-StudySearchDD-index {
   margin-left: auto;
   font-size: 0.875em;
-  color: #888;
+  color: var(--clr-neutral-500);
 }

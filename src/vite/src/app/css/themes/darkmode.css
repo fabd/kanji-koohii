@@ -1,0 +1,115 @@
+/*---------------------------------------------------------------------
+  Koohii Dark
+  ---------------------------------------------------------------------*/
+html[data-theme="darkmode"] {
+  color-scheme: dark;
+
+  /* color-mix values for hover states and such where we want lighter instead of darker in dark mode */
+  --color-hover-shift: #fff;
+  --color-inv-white: #000;
+
+  /* foundation colors */
+  --color-page-bg: #191817;
+  --color-text-dark: #8c8784;
+  --color-text-body: #cbc5c0;
+  --color-text-light: #7d7b75;
+  --color-hd-fg: #787674;
+  --color-link-fg: #4493f8;
+
+  /* desaturation, ie. oklch(from var(--color-x) l calc(c * var(--color-chroma)) h) */
+  --color-chroma: 0.8;
+
+  /* boxes */
+  --color-box-bg: #252525;
+  --color-box-bg-dark: #363636;
+  --color-box-bg-light: color-mix(in srgb, var(--color-box-bg), #ffffff 8%);
+  --color-box-title: #8e8980;
+
+  /* buttons : hover colors are derived from these */
+  --color-btn-danger: #da4b4b;
+  --color-btn-success: #489c40;
+
+  /* forms */
+  --color-input-bg: #080604;
+  --color-input-bg-dark: #101010;
+  --color-input-fg: #e8e6e0;
+  --color-input-border: var(--color-box-bg-dark);
+  --color-focus-glow: #337ab740;
+  --color-input-focus-border: color-mix(in srgb, var(--color-box-bg-dark), #fff 25%);
+  --color-input-focus-glow: ; /*0 0 0 2px #000, 0 0 0 4px #337ab7;*/
+  --color-invalid-fg: #a94442;
+  --color-invalid-border: #a94442;
+
+  /* SRS status colors, variants are derived with color-mix() */
+  --color-srs-fail: #c83434; /* red */
+  /* --color-srs-due: #e78e2f; */
+  --color-srs-undue: #429539; /* green, aka "fresh" */
+  --color-srs-new: #1078b5; /* blue */
+  --color-srs-new-dark: #005ea9; /* eg. text on light backgrounds */
+  
+  /* messages: one color per kind, the ko-Box background
+     and border are derived with color-mix() (see _box.css) */
+  --color-danger: #e12138;
+  --color-success: #3a7c3a;
+  --color-warning: #e17809;
+  --color-info: #cc2d7a; /* info notes (eg. with a fa-info-circle icon) */
+
+  /* cards : flashcards, kanji cards (dashboard lesson pane) */
+  --color-card-bg: #3a3a3a;
+  --color-card-fg: #d2d0ce;
+  --color-card-border-empty: color-mix(
+    in srgb,
+    var(--color-text-body) 20%,
+    transparent
+  );
+
+  /* user stories : My Story (.ko-MyStory) and shared stories (.rtkframe) */
+  --color-story-bg: #25241f;
+  --color-story-fg: #e8e6e0;
+  --color-story-fg-link: #448844; /* kanji links in story (eg. #123) */
+  --color-story-border: #3d3b30;
+
+  /* data tables (.ko-DataTable, legacy uiSelectTable php component) */
+  --color-tbl-border: #000000;
+  --color-tbl-border-row: #000000; /* border between rows */
+  --color-tbl-hd-bg-top: var(--color-box-bg); /* header gradient #42403d */
+  --color-tbl-hd-bg-end: var(--color-box-bg);
+  --color-tbl-hd-border: #000000;
+  --color-tbl-bg: #2d2c2a;
+  --color-tbl-fg: #a19891;
+  --color-tbl-bg-high: #3d483b; /* row highlight bg */
+
+  /* dashboard > progress bar */
+  --color-pctbar-bg: #484848;
+
+  /* lesson map (dashboard lesson pane) */
+  --color-lessonmap-bg: #000000;
+
+  /* study search dropdown: the active item and the highlighted search term */
+  --color-study-search-accent: #3b82f6;
+  --color-study-search-bg: #434241;
+  --color-study-search-active: #555553;
+
+  /* main site navigation, desktop & mobile */
+  --color-nav-dd-hover: color-mix(
+    in srgb,
+    var(--color-box-bg-light),
+    #000 20%
+  ); /* menus hover */
+
+  /* footer */
+  --color-ft-bg-top: #2b2c2d;
+  --color-ft-bg-end: #3f3e3c;
+  --color-ft-fg: #b79584;
+  --color-ft-fg-link: #f0aa6b;
+
+  /* blog (site news) */
+  --color-blog-hd-fg: #db2547;
+  --color-blog-date-fg: #e7f5cd;
+  --color-blog-date-bg: #568249;
+}
+
+/* tweaks */
+html[data-theme="darkmode"] .is-ghost {
+  /* --ko-btn-hover-border: color-mix(in srgb, var(--ko-btn-border), #e0e0e0 10%); */
+}
